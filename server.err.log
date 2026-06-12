@@ -1,0 +1,95 @@
+# 原生广告封面生成 MVP
+
+这是一个你可以自己运行的最小可用系统。
+
+它会按三个 Agent 串联：
+
+1. 策略理解 Agent：理解 `appName + adCopy`
+2. 封面生成 Agent：生成主标题和图片 Prompt
+3. 质检回流 Agent：检查图片是否像内容封面，而不是硬广
+
+## 运行方式
+
+1. 打开终端，进入本文件夹：
+
+```bash
+cd C:\Users\30746\Documents\Codex\2026-06-11\codex-codex\outputs\native-ad-cover-mvp
+```
+
+2. 复制 `.env.example` 为 `.env`，填入你的 OpenAI API Key：
+
+```text
+OPENAI_API_KEY=你的_api_key
+TEXT_MODEL=gpt-5
+IMAGE_MODEL=gpt-image-2
+IMAGE_SIZE=auto
+PORT=8787
+```
+
+3. 启动：
+
+```powershell
+.\start.ps1
+```
+
+4. 打开：
+
+```text
+http://localhost:8787
+```
+
+如果 `8787` 已经被占用，程序会自动尝试 `8788`、`8789` 等后续端口。请以终端里显示的地址为准。
+
+## 使用方式
+
+页面里填写：
+
+- 应用名称
+- 广告文案
+- 投放平台
+- 行业/品类
+- 目标人群
+- 禁用词/禁用元素
+- 构图/生成备注
+
+点击“生成封面”，系统会返回：
+
+- Agent 1 策略理解结果
+- Agent 2 图片 Prompt
+- 生成封面图
+- Agent 3 质检评分和返工建议
+
+## 批量导入
+
+页面顶部可以上传 CSV 表格。字段名请保持：
+
+```text
+appName,adCopy,platform,industry,targetAudience,forbiddenItems,count,visualPreference
+```
+
+上传后可以逐条“载入/生成”，也可以点击“批量生成导入任务”。
+
+示例文件：
+
+```text
+native_ad_cover_4_ads_import.csv
+```
+
+## 注意
+
+- API Key 只放在本地后端，不要放到前端页面。
+- 第一版默认生成 1 张图，方便省成本。你可以在页面里改成 2-4 张。
+- 如果没有填写 API Key，页面会提示“缺少 OPENAI_API_KEY”，服务本身不会崩溃。
+- 图片接口返回 base64 或图片 URL 时，系统都会自动保存到本地 `public/generated` 文件夹。
+
+## 给别人使用
+
+把整个 `native-ad-cover-mvp` 文件夹压缩后发给对方。对方解压后：
+
+1. 安装 Node.js。
+2. 复制 `.env.example` 为 `.env`。
+3. 在 `.env` 里填写自己的 `OPENAI_API_KEY`。
+4. 双击或运行 `start.ps1`。
+5. 打开终端显示的本地地址，例如 `http://localhost:8787`。
+
+不要把你自己的 `.env` 发给别人。
